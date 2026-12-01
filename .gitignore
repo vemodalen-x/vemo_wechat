@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MealMeet local configuration and reproducible build output
+node_modules/
+coverage/
+miniprogram/**/*.js
+miniprogram/config.local.ts
+project.private.config.json
+cloudfunctions/mealmeet/index.js
+.env.*
+!.env.example

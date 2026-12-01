@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "发现饭局",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "event-card": "/components/event-card/index" }
+}

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "miniprogram-api-typings"],
+    "paths": { "@mealmeet/shared/*": ["./shared/*"] }
+  },
+  "include": ["shared/**/*.ts", "server/**/*.ts", "tests/**/*.ts"]
+}

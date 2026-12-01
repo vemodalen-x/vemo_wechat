@@ -1,0 +1,16 @@
+{
+  "appid": "touristappid",
+  "projectname": "MealMeet",
+  "compileType": "miniprogram",
+  "libVersion": "3.7.12",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": { "es6": true, "enhance": true, "postcss": true, "minified": true, "urlCheck": true },
+  "packOptions": {
+    "ignore": [
+      { "type": "suffix", "value": ".ts" },
+      { "type": "suffix", "value": ".example" },
+      { "type": "file", "value": "tsconfig.json" }
+    ]
+  }
+}

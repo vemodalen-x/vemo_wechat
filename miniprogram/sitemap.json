@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "action": "allow", "page": "pages/discover/index" },
+    { "action": "disallow", "page": "*" }
+  ]
+}
