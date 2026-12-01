@@ -1,0 +1,46 @@
+{
+  "collection": "events",
+  "indexes": [
+    {
+      "name": "discover_time",
+      "fields": [
+        ["state", "asc"],
+        ["startAt", "asc"],
+        ["_id", "asc"]
+      ]
+    },
+    {
+      "name": "discover_region_time",
+      "fields": [
+        ["state", "asc"],
+        ["region", "asc"],
+        ["startAt", "asc"],
+        ["_id", "asc"]
+      ]
+    },
+    {
+      "name": "host_time",
+      "fields": [
+        ["ownerId", "asc"],
+        ["startAt", "asc"],
+        ["_id", "asc"]
+      ]
+    },
+    {
+      "name": "member_time",
+      "fields": [
+        ["participants", "asc"],
+        ["startAt", "asc"],
+        ["_id", "asc"]
+      ]
+    },
+    {
+      "name": "member_history",
+      "fields": [
+        ["participants", "asc"],
+        ["startAt", "desc"],
+        ["_id", "asc"]
+      ]
+    }
+  ]
+}

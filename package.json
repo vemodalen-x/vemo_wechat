@@ -1,0 +1,32 @@
+{
+  "name": "mealmeet",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p miniprogram/tsconfig.json",
+    "lint": "eslint shared server tests miniprogram --max-warnings 0",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "check:architecture": "node scripts/check-boundaries.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "check": "npm run typecheck && npm run lint && npm run check:architecture && npm test && npm run build && node scripts/smoke.mjs && npm run check:templates",
+    "check:templates": "node scripts/check-templates.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "~0.25.12",
+    "eslint": "^9.39.0",
+    "miniprogram-api-typings": "^4.0.0",
+    "miniprogram-compiler": "0.2.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^3.2.7"
+  },
+  "workspaces": [
+    "cloudfunctions/mealmeet"
+  ]
+}

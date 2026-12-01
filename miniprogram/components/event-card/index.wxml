@@ -1,0 +1,6 @@
+<button class="event panel" bindtap="open" aria-label="{{event.title}}，{{event.shortTime}}，已确认{{event.confirmed}}人">
+  <view class="row"><text class="accent">{{event.shortTime}}</text><text class="pill">{{event.region}}</text></view>
+  <view class="card-title">{{event.title}}</view><view class="meta">{{event.restaurant}}</view>
+  <view class="row foot"><text>S${{event.budgetLabel}} / 人 · AA</text><text>{{event.confirmed}} / {{event.capacity}} 人</text></view>
+  <view wx:if="{{showStatus || event.myStatus !== 'none' || !event.available}}" class="status">{{event.statusLabel}}</view>
+</button>

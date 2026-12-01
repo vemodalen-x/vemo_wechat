@@ -1,0 +1,19 @@
+<view class="screen">
+  <view wx:if="{{error}}" class="feedback"><text>{{error}}</text><button class="secondary" bindtap="load">重新加载</button></view>
+  <view wx:elif="{{loading && !event}}" class="feedback">正在读取名单…</view>
+  <block wx:elif="{{event}}">
+    <view class="heading">{{event.title}}</view><view class="sub">{{event.statusLabel}} · {{event.confirmed}} / {{event.capacity}} 人已确认（含自己）</view>
+    <view class="panel"><view class="section-title">待确认 · {{pending.length}}</view>
+      <view wx:if="{{!pending.length}}" class="meta">目前没有待处理申请</view>
+      <view wx:for="{{pending}}" wx:key="userId" class="field"><text>{{item.nickname}}</text><view wx:if="{{event.canManage}}" class="pair">
+        <button class="primary" disabled="{{busy || loading || !event.available}}" data-user="{{item.userId}}" data-decision="approve" bindtap="review">{{event.available ? '确认参加' : '已满员'}}</button>
+        <button class="secondary" disabled="{{busy || loading}}" data-user="{{item.userId}}" data-decision="reject" bindtap="review">婉拒</button></view></view>
+    </view>
+    <view class="panel"><view class="section-title">已入座 · {{event.confirmed}}</view><view class="row control"><text>{{event.ownerName}}</text><text class="meta">组织者</text></view>
+      <view wx:for="{{approved}}" wx:key="userId" class="row control"><text>{{item.nickname}}</text><button wx:if="{{event.canManage}}" class="link" disabled="{{busy || loading}}" data-user="{{item.userId}}" data-decision="remove" bindtap="review">移除</button></view>
+    </view>
+    <button wx:if="{{past.length}}" class="secondary" bindtap="togglePast">{{pastOpen ? '收起' : '查看'}}已处理申请（{{past.length}}）</button>
+    <view wx:if="{{pastOpen}}" class="panel"><view wx:for="{{past}}" wx:key="userId" class="row control"><text>{{item.nickname}}</text><text class="meta">{{item.label}}</text></view></view>
+    <view wx:if="{{event.canManage}}" class="pair actions"><button class="secondary" disabled="{{busy}}" bindtap="edit">编辑饭局</button><button class="danger" disabled="{{busy}}" bindtap="cancel">取消饭局</button></view>
+  </block>
+</view>

@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/discover/index",
+    "pages/detail/index",
+    "pages/create/index",
+    "pages/manage/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "MealMeet",
+    "navigationBarBackgroundColor": "#faf8f3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf8f3"
+  },
+  "tabBar": {
+    "color": "#5e6d60",
+    "selectedColor": "#245941",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/discover/index", "text": "发现饭局" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "permission": { "scope.userLocation": { "desc": "选择饭局餐厅并打开地图导航" } },
+  "requiredPrivateInfos": ["chooseLocation"],
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

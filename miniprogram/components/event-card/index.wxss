@@ -1,0 +1,1 @@
+.event{display:block;width:100%;text-align:left;font-weight:400;line-height:1.5;margin:22rpx 0;padding:30rpx}.card-title{font-weight:700;font-size:38rpx;margin:14rpx 0 4rpx;word-break:break-word}.foot{margin-top:24rpx;font-size:26rpx}.status{color:#245941;margin-top:12rpx;font-size:27rpx}

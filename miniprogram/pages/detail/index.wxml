@@ -1,0 +1,15 @@
+<view class="screen">
+  <view wx:if="{{error}}" class="feedback"><text>{{error}}</text><button class="secondary" bindtap="load">重新加载</button></view>
+  <view wx:elif="{{loading && !event}}" class="feedback">正在打开饭局…</view>
+  <block wx:if="{{event}}">
+    <view class="hero"><text class="pill">{{event.vibeLabel}}</text><view class="heading">{{event.title}}</view><text class="sub">由 {{event.ownerName}} 组局</text></view>
+    <view class="panel"><view class="row"><text class="accent">{{event.statusLabel}}</text><text>{{event.confirmed}} / {{event.capacity}} 人</text></view>
+      <view class="field"><view class="label">聚餐时间 · 新加坡</view><view>{{event.shortTime}} 开始</view><text class="meta">{{event.endLabel}} 结束</text></view>
+      <view class="field"><view class="label">餐厅 · {{event.region}}</view><view>{{event.restaurant}}</view><text class="meta">{{event.address}}</text></view>
+      <view class="field"><view class="label">人均预算</view><view>S${{event.budgetLabel}} · 现场 AA</view></view>
+    </view>
+    <view wx:if="{{event.description}}" class="panel"><view class="label">组织者留言</view><text selectable>{{event.description}}</text></view>
+    <view class="actions"><button class="primary" disabled="{{busy || loading || !!error}}" loading="{{busy}}" bindtap="primary">{{event.primaryLabel}}</button>
+    <view class="pair"><button class="secondary" open-type="share">分享给饭友</button><button wx:if="{{event.state === 'active' && !event.ended}}" class="secondary" disabled="{{busy}}" bindtap="more">更多</button></view></view>
+  </block>
+</view>

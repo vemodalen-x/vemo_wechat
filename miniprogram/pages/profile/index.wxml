@@ -1,0 +1,20 @@
+<view class="screen">
+  <view class="heading">我的饭局</view>
+  <view wx:if="{{authError}}" class="feedback"><text>{{authError}}</text><button class="secondary" bindtap="refresh">重新连接</button></view>
+  <view wx:elif="{{!userId && authLoading}}" class="feedback">正在读取资料…</view>
+  <block wx:else>
+    <view wx:if="{{editing}}" class="panel"><view class="section-title">{{profile ? '编辑资料' : '大家怎么称呼你？'}}</view>
+      <label class="field"><view class="label">昵称（必填）</view><input type="nickname" maxlength="30" data-field="nickname" placeholder="饭局里显示的名字" value="{{form.nickname}}" bindinput="input" bindblur="input"/></label>
+      <button class="secondary" open-type="chooseAvatar" disabled="{{busy}}" bindchooseavatar="avatar">{{form.avatarUrl ? '更换头像' : '选择头像（选填）'}}</button>
+      <image wx:if="{{form.avatarUrl}}" class="avatar" mode="aspectFill" src="{{form.avatarUrl}}" aria-label="所选头像"/>
+      <label class="field"><view class="label">一句话介绍（选填）</view><textarea auto-height maxlength="200" data-field="bio" value="{{form.bio}}" placeholder="聊聊喜欢的菜" bindinput="input"/></label>
+      <view class="pair"><button class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="save">保存资料</button><button wx:if="{{profile}}" class="secondary" disabled="{{busy}}" bindtap="closeEdit">放弃修改</button></view>
+    </view>
+    <view wx:elif="{{profile}}" class="panel"><view class="row"><view><image wx:if="{{profile.avatarUrl}}" class="avatar" mode="aspectFill" src="{{profile.avatarUrl}}" aria-label="我的头像"/><view class="section-title">{{profile.nickname}}</view></view><button class="link" bindtap="edit">编辑资料</button></view><text wx:if="{{profile.bio}}" class="meta">{{profile.bio}}</text></view>
+    <view class="chips"><button wx:for="{{tabs}}" wx:key="id" class="chip {{tab === item.id ? 'selected' : ''}}" data-tab="{{item.id}}" bindtap="changeTab">{{item.label}}</button></view>
+    <event-card wx:for="{{items}}" wx:key="id" event="{{item}}" show-status="{{true}}" bind:open="openEvent"/>
+    <view wx:if="{{error}}" class="feedback"><text>{{error}}</text><button class="secondary" bindtap="retry">重试</button></view>
+    <view wx:elif="{{loading}}" class="feedback">正在读取饭局…</view>
+    <view wx:elif="{{!items.length}}" class="feedback"><text>这里还没有饭局</text><button class="secondary" bindtap="discover">去发现饭局</button></view>
+  </block>
+</view>

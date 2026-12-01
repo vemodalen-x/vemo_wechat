@@ -1,0 +1,33 @@
+<view class="screen">
+  <view wx:if="{{loading}}" class="feedback">正在读取饭局…</view>
+  <view wx:elif="{{error}}" class="feedback"><text>{{error}}</text><button class="secondary" bindtap="loadEdit">重新加载</button></view>
+  <view wx:elif="{{submittedId}}" class="panel"><view class="section-title">饭局已保存</view><button class="primary" bindtap="openPublished">查看饭局</button></view>
+  <block wx:else>
+    <view class="heading">{{id ? '编辑饭局' : '发起饭局'}}</view><text class="sub">选好餐厅和时间，就可以邀饭友入座。</text>
+    <block wx:if="{{!checking}}">
+      <view class="panel"><view class="section-title">去哪吃</view>
+        <button class="pick" disabled="{{busy}}" bindtap="pickLocation">{{draft.form.restaurant || '在地图上选择餐厅'}} ›</button>
+        <text wx:if="{{draft.locationSelected}}" class="meta">{{draft.form.address}}</text>
+        <picker range="{{regions}}" value="{{draft.regionIndex + 1}}" data-field="regionIndex" bindchange="select"><view class="row control">地区<text>{{regions[draft.regionIndex + 1]}} ›</text></view></picker>
+      </view>
+      <view class="panel"><view class="section-title">什么时候 · 新加坡时间</view>
+        <picker mode="date" value="{{draft.day}}" data-field="day" bindchange="select"><view class="row control">日期<text>{{draft.day}} ›</text></view></picker>
+        <picker mode="time" value="{{draft.time}}" data-field="time" bindchange="select"><view class="row control">开始<text>{{draft.time}} ›</text></view></picker>
+      </view>
+      <view class="panel"><view class="section-title">这桌有几位</view>
+        <label class="row control">总人数（含自己）<input class="number" type="number" maxlength="2" data-field="capacity" value="{{draft.form.capacity}}" bindinput="input"/></label>
+        <label class="row control">人均预算（S$ · AA）<input class="number" type="digit" maxlength="7" data-field="budget" value="{{draft.form.budget}}" bindinput="input"/></label>
+      </view>
+      <button class="secondary" bindtap="toggle">{{expanded ? '收起选填项' : '添加标题或更多细节（选填）'}}</button>
+      <view wx:if="{{expanded}}" class="panel">
+        <label class="field"><view class="label">标题</view><input maxlength="60" data-field="title" placeholder="默认使用餐厅名称" value="{{draft.form.title}}" bindinput="input"/></label>
+        <label class="field"><view class="label">给饭友的留言</view><textarea auto-height maxlength="1000" data-field="description" placeholder="例如：周五下班，想一起试试这家店。" value="{{draft.form.description}}" bindinput="input"/></label>
+        <picker range="{{vibes}}" value="{{draft.vibeIndex}}" data-field="vibeIndex" bindchange="select"><view class="row control">氛围<text>{{vibes[draft.vibeIndex]}} ›</text></view></picker>
+        <picker mode="date" value="{{draft.endDay}}" data-field="endDay" bindchange="select"><view class="row control">结束日期<text>{{draft.endDay}} ›</text></view></picker>
+        <picker mode="time" value="{{draft.endTime}}" data-field="endTime" bindchange="select"><view class="row control">结束时间<text>{{draft.endTime}} ›</text></view></picker>
+      </view>
+    </block>
+    <view wx:if="{{formError || checking}}" class="notice">{{formError || '上次发布未收到结果，点击下方按钮继续。'}}</view>
+    <view class="actions"><button class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="submit">{{checking ? '确认发布结果' : (id ? '保存修改' : '发布饭局')}}</button><button wx:if="{{!id && !checking}}" class="link" disabled="{{busy}}" bindtap="discard">清除草稿</button></view>
+  </block>
+</view>

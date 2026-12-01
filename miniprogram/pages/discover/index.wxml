@@ -1,0 +1,14 @@
+<view class="screen">
+  <view class="header"><view><text class="eyebrow">MEALMEET · 新加坡</text><view class="heading">发现饭局</view></view><button class="primary compact" bindtap="create">发起饭局</button></view>
+  <scroll-view scroll-x class="chips-scroll"><view class="chips"><button wx:for="{{days}}" wx:key="label" class="chip {{day === item.value ? 'selected' : ''}}" data-day="{{item.value}}" bindtap="selectDay">{{item.label}}</button><button class="chip {{filtersOpen || regionIndex ? 'selected' : ''}}" bindtap="toggleFilters">{{regionIndex ? regions[regionIndex] : '筛选'}}</button></view></scroll-view>
+  <view wx:if="{{filtersOpen}}" class="panel">
+    <picker range="{{regions}}" value="{{regionIndex}}" bindchange="pickRegion"><view class="row control">地区<text>{{regions[regionIndex]}} ›</text></view></picker>
+    <picker mode="date" value="{{day}}" bindchange="pickDay"><view class="row control">日期<text>{{day || '全部日期'}} ›</text></view></picker>
+    <button class="link" bindtap="clearFilters">清除筛选</button>
+  </view>
+  <text wx:if="{{day}}" class="meta">所选日期 {{day}} · 新加坡时间</text>
+  <event-card wx:for="{{items}}" wx:key="id" event="{{item}}" bind:open="openEvent"/>
+  <view wx:if="{{error}}" class="feedback"><text>{{error}}</text><button class="secondary" bindtap="retry">重试</button></view>
+  <view wx:elif="{{loading}}" class="feedback">正在找饭局…</view>
+  <view wx:elif="{{!items.length}}" class="feedback"><text>{{day || regionIndex ? '这个条件下暂时没有饭局' : '附近还没有人开桌'}}</text><button wx:if="{{day || regionIndex}}" class="secondary" bindtap="clearFilters">查看全部饭局</button><button wx:else class="secondary" bindtap="create">发起第一桌</button></view>
+</view>

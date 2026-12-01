@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "event-card": "/components/event-card/index" }
+}
